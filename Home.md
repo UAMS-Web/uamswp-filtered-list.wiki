@@ -1,1 +1,28 @@
-Placeholder. The Publish wiki workflow replaces this page with `docs/wiki/`.
+UAMSWP Degrees and Programs adds a **Degrees and Programs** block to the editor. The block reads a TablePress table built from the Degrees and Programs Excel template and shows it as a searchable, filterable set of program cards in UAMS branding. Each card opens a details window with the program's description and a link to its page.
+
+This wiki holds the long-form documentation. The [README](https://github.com/UAMS-Web/uamswp-degrees-programs#readme) keeps the overview, what is in the repository, and the development commands.
+
+## Getting started
+
+*   [The Excel template](The-Excel-template): every column, what it accepts, and how TablePress reads the file.
+*   [Using the block](Using-the-block): import the spreadsheet, add the block, choose the table and style, and update programs later.
+
+## Guides
+
+*   [Adding a display style](Adding-a-display-style): add a second look for the block, in this plugin or from a theme.
+*   [Adding a runtime folder](Adding-a-runtime-folder): put a new folder in the download and keep the keep-list check passing.
+*   [Cutting a release](Cutting-a-release): raise the version, publish a release, and get the upload ZIP.
+*   [Making a plugin private](Making-a-plugin-private): what the `RUN_REMOTE_CI` switch skips, and running the checks with the local runner.
+
+## Troubleshooting
+
+*   [Troubleshooting](Troubleshooting): one entry per message or behavior, with its cause and fix.
+
+## Reference
+
+*   [Accessibility](Accessibility): how the block meets WCAG 2.1 AA, and how it was checked.
+*   [Continuous integration](Continuous-integration): the jobs in `ci.yml`, the shared chain it calls, and the `CI` check.
+
+## Project
+
+*   [Project](Project): where the plugin is developed, the decision log, and how to report a problem.
