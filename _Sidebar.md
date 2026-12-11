@@ -20,9 +20,9 @@
 
 *   [Accessibility](Accessibility)
 *   [Continuous integration](Continuous-integration)
-*   [README](https://github.com/UAMS-Web/uamswp-degrees-programs#readme)
+*   [README](https://github.com/UAMS-Web/uamswp-filtered-list#readme)
 
 **Project**
 
 *   [Project](Project)
-*   [Report a problem](https://github.com/UAMS-Web/uamswp-degrees-programs/issues)
+*   [Report a problem](https://github.com/UAMS-Web/uamswp-filtered-list/issues)
