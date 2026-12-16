@@ -13,7 +13,7 @@ The plugin needs TablePress. WordPress lists it as a required plugin and will no
 
 On a site running the UAMS 2020 theme, the block is a UAMS block like the others: a full-width band with a centered Heading 2, and room for a description under the heading and a button at the bottom. It uses the theme's own classes, so the theme sets its spacing and background, and the gap between it and the blocks next to it. Its background always runs the full width of the page, so the block has no alignment setting; the **Content width** setting decides how wide the content inside it gets.
 
-*   **What the list holds:** **One item is a** and **Several items are** name a row in the singular and the plural, in lower case: program and programs, medication and medications. Visitors read the plural in the search label ("Search medications"), the count ("Showing 4 of 37 medications") and the empty message ("No medications match your search."), and the count uses the singular for one. With either box empty, the block says item and items.
+*   **What the list holds:** **One item is a** and **Several items are** name a row in the singular and the plural, in lower case: program and programs, medication and medications. Visitors read the plural in the search label ("Search medications"), the count ("Showing 4 of 37 medications") and the empty message ("No medications match your search."), and the count uses the singular for one. The sortable table's first column is headed with the singular, capitalized: Program. With either box empty, the block says item and items.
 *   **Heading:** required, and always a Heading 2, as the [block hierarchy](https://communications.uams.edu/web/kb/block-hierarchy/) article asks of every UAMS block. Capitalize it as a composition title in AP style. Item names use Heading 3. **Hide heading** keeps the heading for screen readers and search engines but removes it from view; this is strongly discouraged, because the visible heading is where people scanning the page start. A block left with no heading gets the plural, capitalized and hidden from view: "Medications", or "Items" when the plural is empty.
 *   **Description:** optional, shown under the heading. Up to 518 characters, with 317 or fewer recommended, as for the Link List block.
 *   **Content width:** **Wide (1020px)**, the default, or **Content (630px)**: the theme's wide and content widths, the same two a Group block offers. The heading, description, result count, list and button stop at that width, centered, while the background stays full width. Wide suits the cards and the sortable table; at Content the cards drop to one or two across and the sortable table usually scrolls sideways. On screens narrower than the chosen width, the content fills the screen. The widths come from the theme's `theme.json`, so the block follows the theme if they change; without one, the block uses 1020px and 630px.
@@ -51,7 +51,11 @@ The roles the block picks:
 *   A column with only yes and no values (Yes, Y, X, True, 1, No, N, False, 0, or blank) is a yes/no option.
 *   Any other column is a filter when its values are short (under 40 characters), hold no digits, number 12 or fewer, and repeat across rows. Otherwise it is shown on the card. So Pace (Full-time, Part-time) is a filter, and Length of the program (2 years, 18 months) is shown on the card.
 
-A cell can hold several values separated by commas or semicolons, such as Online, Hybrid; each one is a separate filter choice. Within one filter group, checking more boxes shows more items; choosing in another group narrows the list. A filter with more than eight choices is a dropdown instead of checkboxes. A filter with only one choice in the table is left out. Choices are listed alphabetically.
+A cell can hold several values separated by commas or semicolons, such as Online, Hybrid; each one is a separate filter choice. The commas inside a number, such as $12,500, do not separate values. Within one filter group, checking more boxes shows more items; choosing in another group narrows the list. A filter with more than eight choices is a dropdown instead of checkboxes. A filter with only one choice in the table is left out. Choices are listed alphabetically. Spellings that differ only in capital letters, such as Online and online, are one choice, shown in the spelling used most.
+
+Only one column can hold each of the Name, Subtitle, Group, Subgroup, Description, Page link and Search keywords roles. Giving one of them to a column takes it from the column that had it, which is then shown on the card unless it suits another role.
+
+A column hidden in TablePress is left out of the block and of this list.
 
 Only roles that were changed are saved with the block. A column added to the table later gets the role the block picks, until it is changed.
 
@@ -62,10 +66,11 @@ The block reads the table every time the page loads, so a change to the table sh
 *   **Small changes:** edit the cells in TablePress.
 *   **Many changes:** update the spreadsheet, then import it with **Replace existing table** and choose the same table. The table ID stays the same, so the block keeps working.
 *   **Take an item down:** hide its row in TablePress.
+*   **Take a column down:** hide it in TablePress, or give it the **Do not use** role.
 
 ## What visitors see
 
-*   A search box, a dropdown for the group column, a group of checkboxes (or a dropdown) for each filter column, and a Reset filters button. Filters that would have only one choice are left out, and with no filters at all the Reset filters button is left out too; the message for no matches then offers Clear search.
+*   A search box, which ignores capital letters, accents and apostrophes (jose finds José, and masters finds Master's), a dropdown for the group column, a group of checkboxes (or a dropdown) for each filter column, and a Reset filters button. Filters that would have only one choice are left out, and with no filters at all the Reset filters button is left out too; the message for no matches then offers Clear search.
 *   A count of the items shown, in the block's own words ("Showing 4 of 37 medications"), which screen readers announce as it changes.
 *   The items in alphabetical order, in the chosen style. In the cards and compact list, selecting an item opens a window with its details and a button to its page; in the table, the item's name links to its page, and each column header sorts the table.
 
